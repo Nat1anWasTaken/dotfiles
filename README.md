@@ -5,7 +5,7 @@ This is a [chezmoi](https://www.chezmoi.io/) repository for managing personal do
 | Source | Destination | Configuration |
 | --- | --- | --- |
 | `dot_config/fish/` | `~/.config/fish/` | Fish shell |
-| `dot_config/ghostty/` | `~/.config/ghostty/` | Ghostty terminal (Linux) |
+| `dot_config/ghostty/` | `~/.config/ghostty/` | Ghostty terminal (Linux), and Ghostty themes on every OS |
 | `Library/Application Support/com.mitchellh.ghostty/` | `~/Library/Application Support/com.mitchellh.ghostty/` | Ghostty terminal (macOS) |
 | `dot_config/nvim/` | `~/.config/nvim/` | Neovim |
 | `dot_config/herdr/config.toml` | `~/.config/herdr/config.toml` | Herdr (Ctrl+B prefix, tmux-style keys) |
@@ -19,6 +19,8 @@ Ghostty's settings live in `.chezmoitemplates/ghostty-config`. Both destination
 templates include this shared configuration; `.chezmoiignore` uses `.chezmoi.os`
 to select the native macOS path on Darwin and the XDG path elsewhere. The macOS
 path follows [Ghostty's configuration locations](https://ghostty.org/docs/config).
+Custom themes live in `dot_config/ghostty/themes/` on every OS, because Ghostty
+only searches `~/.config/ghostty/themes` for user themes, even on macOS.
 
 Zed's settings and keymap live in `.chezmoitemplates/zed-settings.json` and
 `.chezmoitemplates/zed-keymap.json`. `.chezmoiignore` installs them to
