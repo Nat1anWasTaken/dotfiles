@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "keybindings": {
+    "tab.newAgent": "Mod+T",
+    "tab.newTerminal": "Mod+Shift+T",
+    "tab.reopenClosed": null,
+    "tab.selectByIndex": "Mod+1",
+    "workspace.selectByIndex": "Ctrl+1"
+  }
+}
