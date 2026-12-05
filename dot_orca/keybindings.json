@@ -2,6 +2,8 @@
   "version": 1,
   "keybindings": {
     "tab.selectByIndex": "Mod+1",
-    "workspace.selectByIndex": "Ctrl+1"
+    "workspace.selectByIndex": "Ctrl+1",
+    "tab.newAgent": "Mod+Shift+T",
+    "tab.reopenClosed": "Mod+Alt+Shift+T"
   }
 }
