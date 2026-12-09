@@ -53,7 +53,8 @@ impl Manager {
                 Err(e) => Err(e),
             },
             Action::New => {
-                let mut args = vec!["new-session", "-d", "-P", "-F", "#{session_id}"];
+                let name = self.app.free_number().to_string();
+                let mut args = vec!["new-session", "-d", "-P", "-F", "#{session_id}", "-s", &name];
                 if !self.directory.is_empty() {
                     args.extend(["-c", &self.directory]);
                 }

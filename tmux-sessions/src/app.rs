@@ -49,7 +49,7 @@ pub enum Action {
     None,
     Quit,
     Switch(String),
-    /// A session named by tmux, as for a plain `tmux new`: its session number.
+    /// A session named with `App::free_number`.
     New,
     Rename(String, String),
     Kill(String),
@@ -86,6 +86,14 @@ impl App {
             .and_then(|id| self.sessions.iter().position(|s| s.id == id))
             .unwrap_or(self.selected)
             .min(self.sessions.len().saturating_sub(1));
+    }
+
+    /// The lowest number no session is named, so a freed `0` is reused
+    /// (tmux itself keeps counting up from its last session ID).
+    pub fn free_number(&self) -> u32 {
+        (0..)
+            .find(|n: &u32| !self.sessions.iter().any(|s| s.name == n.to_string()))
+            .unwrap_or(0)
     }
 
     pub fn selected_session(&self) -> Option<&Session> {

@@ -158,3 +158,15 @@ fn popup_height_grows_between_bounds() {
     assert_eq!(popup_height(20), 26);
     assert_eq!(popup_height(500), 26);
 }
+
+#[test]
+fn free_number_fills_the_lowest_gap() {
+    let mut app = App::new("$0".into());
+    assert_eq!(app.free_number(), 0);
+    app.set_sessions(vec![session("$1", "1"), session("$2", "work"), session("$3", "3")], None);
+    assert_eq!(app.free_number(), 0);
+    app.set_sessions(vec![session("$0", "0"), session("$1", "1"), session("$3", "3")], None);
+    assert_eq!(app.free_number(), 2);
+    app.set_sessions(vec![session("$0", "00"), session("$1", "0")], None);
+    assert_eq!(app.free_number(), 1);
+}
