@@ -8,10 +8,10 @@ use std::io::{self, Write};
 use std::process::{Command, ExitCode};
 
 use crossterm::event::{self, Event, KeyCode, KeyEventKind, KeyModifiers};
-use crossterm::style::{Attribute, Print, SetAttribute};
 use crossterm::{cursor, queue, terminal};
 
 use layout::{LAYOUTS, column_layout};
+use tmux_ui::{self as ui, Highlight, Span};
 
 fn tmux(args: &[&str]) -> Result<String, String> {
     let output = Command::new("tmux")
@@ -96,36 +96,34 @@ impl Picker {
     }
 
     fn draw(&self, out: &mut impl Write, selected: usize) -> io::Result<()> {
-        let (width, height) = terminal::size().unwrap_or((80, 24));
-        queue!(out, terminal::Clear(terminal::ClearType::All))?;
-        let mut line = |y: u16, text: &str, reverse: bool| -> io::Result<()> {
-            if y >= height || width <= 2 {
-                return Ok(());
-            }
-            let text: String = text.chars().take(usize::from(width - 2)).collect();
-            queue!(out, cursor::MoveTo(1, y))?;
-            if reverse {
-                queue!(
-                    out,
-                    SetAttribute(Attribute::Reverse),
-                    Print(text),
-                    SetAttribute(Attribute::Reset)
-                )
-            } else {
-                queue!(out, Print(text))
-            }
+        let area = match ui::frame(out, "Pane layout")? {
+            Some(area) if area.width >= 8 => area,
+            _ => return out.flush(),
         };
+        let height = area.height;
         for (i, (label, _)) in LAYOUTS.iter().enumerate() {
-            let marker = if i == self.initial { " *" } else { "" };
-            line(
-                i as u16 + 1,
-                &format!(" {}  {label}{marker}", i + 1),
-                i == selected,
-            )?;
+            if i as u16 + 2 > height {
+                break;
+            }
+            let is_selected = i == selected;
+            let fits = self.targets.get(i).is_some_and(Option::is_some);
+            let key_color = if is_selected { ui::ACCENT } else { ui::FAINT };
+            let label_color = if fits { ui::TEXT } else { ui::FAINT };
+            let (mark, mark_color) = if i == self.initial { ("●", ui::GREEN) } else { (" ", ui::GREEN) };
+            let left = [
+                Span::bold(format!("{} ", i + 1), key_color),
+                Span::new(format!("{mark} "), mark_color),
+                Span { text: (*label).to_owned(), fg: label_color, bold: is_selected },
+            ];
+            let highlight = if is_selected { Highlight::Selected } else { Highlight::None };
+            ui::row(out, area, i as u16, highlight, &left, &[])?;
         }
-        if !self.error.is_empty() {
-            line(6, &self.error.clone(), false)?;
-        }
+        let footer = if self.error.is_empty() {
+            ui::hints(&[("↵", "apply"), ("1-5", "pick"), ("esc", "revert")])
+        } else {
+            vec![Span::new(self.error.clone(), ui::DANGER)]
+        };
+        ui::row(out, area, height - 1, Highlight::None, &footer, &[])?;
         out.flush()
     }
 

@@ -42,6 +42,15 @@ The tmux pane layout picker (`Ctrl+B`, then `Space`) is a small Rust program in
 To release a change, bump `version` in `tmux-layout/Cargo.toml` and the tag in
 `.chezmoiexternal.toml`, commit, then push a tag such as `tmux-layout-v0.1.1`.
 
+The session manager (`Ctrl+B`, then `s`) in `tmux-sessions/` works the same way:
+`tmux-sessions-v*` tags build it, and `.chezmoiexternal.toml` downloads it to
+`~/.tmux/bin/tmux-sessions`.
+
+Both pickers draw with `tmux-ui/`, a shared crate holding the colour palette and
+row drawing. `dot_tmux.conf` repeats the palette's hex values for popup, menu and
+prompt styles, so change them together. A change to `tmux-ui/` needs a new
+release of both pickers.
+
 ## Install chezmoi
 
 Use the command for your operating system and package manager:

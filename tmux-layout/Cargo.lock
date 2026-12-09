@@ -183,10 +183,25 @@ checksum = "d0d5d4b1981b8bbbb7aed204cae5726d683d5d6ac7e74ec54122ea28f315e7c8"
 
 [[package]]
 name = "tmux-layout"
+version = "0.1.1"
+dependencies = [
+ "crossterm",
+ "tmux-ui",
+]
+
+[[package]]
+name = "tmux-ui"
 version = "0.1.0"
 dependencies = [
  "crossterm",
+ "unicode-width",
 ]
+
+[[package]]
+name = "unicode-width"
+version = "0.2.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ca718471876992059f251e33aafc334346ada08042b7661dd1fe313a9bced557"
 
 [[package]]
 name = "wasi"

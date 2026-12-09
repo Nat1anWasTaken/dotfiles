@@ -2,6 +2,12 @@
 # Prebuilt tmux layout picker, built by .github/workflows/tmux-layout.yml.
 [".tmux/bin/tmux-layout"]
     type = "file"
-    url = "https://github.com/Nat1anWasTaken/dotfiles/releases/download/tmux-layout-v0.1.0/tmux-layout-{{ .chezmoi.os }}-{{ .chezmoi.arch }}"
+    url = "https://github.com/Nat1anWasTaken/dotfiles/releases/download/tmux-layout-v0.1.1/tmux-layout-{{ .chezmoi.os }}-{{ .chezmoi.arch }}"
+    executable = true
+
+# Prebuilt tmux session manager, built by .github/workflows/tmux-sessions.yml.
+[".tmux/bin/tmux-sessions"]
+    type = "file"
+    url = "https://github.com/Nat1anWasTaken/dotfiles/releases/download/tmux-sessions-v0.1.0/tmux-sessions-{{ .chezmoi.os }}-{{ .chezmoi.arch }}"
     executable = true
 {{- end }}
