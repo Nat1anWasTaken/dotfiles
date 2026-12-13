@@ -46,10 +46,15 @@ The session manager (`Ctrl+B`, then `s`) in `tmux-sessions/` works the same way:
 `tmux-sessions-v*` tags build it, and `.chezmoiexternal.toml` downloads it to
 `~/.tmux/bin/tmux-sessions`.
 
-Both pickers draw with `tmux-ui/`, a shared crate holding the colour palette and
+The pane overlay (`Ctrl+B`, then `q`) in `tmux-panes/` replaces tmux's
+`display-panes`. It labels each pane in place with its number, its
+`session:window.pane` target and its `%id`. `tmux-panes-v*` tags build it, and
+`.chezmoiexternal.toml` downloads it to `~/.tmux/bin/tmux-panes`.
+
+All three draw with `tmux-ui/`, a shared crate holding the colour palette and
 row drawing. `dot_tmux.conf` repeats the palette's hex values for popup, menu and
 prompt styles, so change them together. A change to `tmux-ui/` needs a new
-release of both pickers.
+release of every program that uses it.
 
 ## Install chezmoi
 

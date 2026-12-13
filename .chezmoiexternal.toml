@@ -10,4 +10,10 @@
     type = "file"
     url = "https://github.com/Nat1anWasTaken/dotfiles/releases/download/tmux-sessions-v0.1.1/tmux-sessions-{{ .chezmoi.os }}-{{ .chezmoi.arch }}"
     executable = true
+
+# Prebuilt tmux pane overlay, built by .github/workflows/tmux-panes.yml.
+[".tmux/bin/tmux-panes"]
+    type = "file"
+    url = "https://github.com/Nat1anWasTaken/dotfiles/releases/download/tmux-panes-v0.1.0/tmux-panes-{{ .chezmoi.os }}-{{ .chezmoi.arch }}"
+    executable = true
 {{- end }}

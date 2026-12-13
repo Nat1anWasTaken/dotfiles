@@ -1,5 +1,6 @@
 README.md
 tmux-layout
+tmux-panes
 
 {{ if eq .chezmoi.os "darwin" }}
 .config/ghostty/config
