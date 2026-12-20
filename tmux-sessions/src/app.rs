@@ -5,13 +5,29 @@ use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
 /// Format for `list-sessions`; `Session::parse` reads one line of it.
 pub const LIST_FORMAT: &str = "#{session_id}\t#{session_windows}\t#{session_attached}\t#{session_name}";
 
-/// Popup size for `count` sessions: one row each plus 6 for the margins,
-/// border, spacer and hints, kept between 12 and 26 rows. The `bind s` line
-/// in `dot_tmux.conf` computes the same height for the first open.
-pub const POPUP_WIDTH: u16 = 64;
+/// Outer width of the session list, border included: room for the hints.
+pub const LIST_WIDTH: u16 = 40;
 
-pub fn popup_height(count: usize) -> u16 {
-    (count.min(usize::from(u16::MAX)) as u16).saturating_add(6).clamp(12, 26)
+/// Columns of the preview box that are not the scaled window: its border
+/// and one column of padding each side.
+pub const PREVIEW_CHROME: (u16, u16) = (4, 2);
+
+/// The largest share of the client the popup may cover.
+const MAX_SHARE: (u16, u16) = (90, 85);
+
+/// Popup size for a `client`-sized terminal previewing a `window`-sized
+/// window: the list beside the window scaled down as far as needed to fit,
+/// with no empty space around it. Never shorter than 12 rows.
+pub fn popup_size(client: (u16, u16), window: (usize, usize)) -> (u16, u16) {
+    let (mx, my) = (2 * tmux_ui::MARGIN_X, 2 * tmux_ui::MARGIN_Y);
+    let max_w = client.0 * MAX_SHARE.0 / 100;
+    let max_h = client.1 * MAX_SHARE.1 / 100;
+    let room_w = max_w.saturating_sub(mx + LIST_WIDTH + PREVIEW_CHROME.0);
+    let room_h = max_h.saturating_sub(my + PREVIEW_CHROME.1);
+    let (columns, rows) = tmux_ui::fit_aspect(window, usize::from(room_w), usize::from(room_h));
+    let width = mx + LIST_WIDTH + PREVIEW_CHROME.0 + columns as u16;
+    let height = (my + PREVIEW_CHROME.1 + rows as u16).max(12).min(client.1);
+    (width.min(client.0), height)
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -39,6 +55,9 @@ pub enum Mode {
     Normal,
     /// Typing a new name for the selected session.
     Rename { text: String },
+    /// Waiting for `tmux-name` to suggest a name for session `id`; the
+    /// answer opens `Rename` with it filled in.
+    Naming { id: String },
     ConfirmKill,
 }
 
@@ -52,6 +71,9 @@ pub enum Action {
     /// A session named with `App::free_number`.
     New,
     Rename(String, String),
+    /// Ask `tmux-name` for a name for this session, then call
+    /// `App::named` with the answer.
+    Suggest(String),
     Kill(String),
 }
 
@@ -62,6 +84,8 @@ pub struct App {
     pub current: String,
     pub mode: Mode,
     pub message: String,
+    /// Whether `tmux-name` is installed, so `a` can suggest names.
+    pub can_suggest: bool,
 }
 
 impl App {
@@ -72,6 +96,7 @@ impl App {
             current,
             mode: Mode::Normal,
             message: String::new(),
+            can_suggest: false,
         }
     }
 
@@ -108,6 +133,22 @@ impl App {
             .or_else(|| index.checked_sub(1).and_then(|i| self.sessions.get(i)))
     }
 
+    /// Takes `tmux-name`'s answer for session `id`: a name opens the rename
+    /// prompt with it, an error shows in the footer. Ignored unless the
+    /// picker is still waiting on that session.
+    pub fn named(&mut self, id: &str, result: Result<String, String>) {
+        if !matches!(&self.mode, Mode::Naming { id: waiting } if waiting == id) {
+            return;
+        }
+        match result {
+            Ok(text) => self.mode = Mode::Rename { text },
+            Err(e) => {
+                self.mode = Mode::Normal;
+                self.message = e;
+            }
+        }
+    }
+
     pub fn handle_key(&mut self, key: KeyEvent) -> Action {
         let ctrl = key.modifiers.contains(KeyModifiers::CONTROL);
         if ctrl && key.code == KeyCode::Char('c') {
@@ -116,6 +157,12 @@ impl App {
         self.message.clear();
         match &mut self.mode {
             Mode::Normal => self.normal_key(key.code),
+            Mode::Naming { .. } => {
+                if key.code == KeyCode::Esc {
+                    self.mode = Mode::Normal;
+                }
+                Action::None
+            }
             Mode::ConfirmKill => {
                 self.mode = Mode::Normal;
                 match (key.code, self.selected_session()) {
@@ -180,6 +227,13 @@ impl App {
                 if let Some(s) = self.selected_session() {
                     let text = s.name.clone();
                     self.mode = Mode::Rename { text };
+                }
+            }
+            KeyCode::Char('a') if self.can_suggest => {
+                if let Some(s) = self.selected_session() {
+                    let id = s.id.clone();
+                    self.mode = Mode::Naming { id: id.clone() };
+                    return Action::Suggest(id);
                 }
             }
             KeyCode::Char('x') if count > 0 => self.mode = Mode::ConfirmKill,

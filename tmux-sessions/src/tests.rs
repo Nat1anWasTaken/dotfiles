@@ -1,6 +1,6 @@
 use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
 
-use crate::app::{Action, App, Mode, Session, popup_height};
+use crate::app::{Action, App, Mode, Session, popup_size};
 
 fn session(id: &str, name: &str) -> Session {
     Session { id: id.into(), name: name.into(), windows: 1, attached: false }
@@ -151,15 +151,6 @@ fn reload_keeps_selection_or_row() {
 }
 
 #[test]
-fn popup_height_grows_between_bounds() {
-    assert_eq!(popup_height(0), 12);
-    assert_eq!(popup_height(6), 12);
-    assert_eq!(popup_height(7), 13);
-    assert_eq!(popup_height(20), 26);
-    assert_eq!(popup_height(500), 26);
-}
-
-#[test]
 fn free_number_fills_the_lowest_gap() {
     let mut app = App::new("$0".into());
     assert_eq!(app.free_number(), 0);
@@ -169,4 +160,62 @@ fn free_number_fills_the_lowest_gap() {
     assert_eq!(app.free_number(), 2);
     app.set_sessions(vec![session("$0", "00"), session("$1", "0")], None);
     assert_eq!(app.free_number(), 1);
+}
+
+#[test]
+fn popup_fits_list_and_scaled_window() {
+    // 250x75 client, window one row shorter for the status bar.
+    assert_eq!(popup_size((250, 75), (250, 74)), (225, 56));
+    // A narrow client keeps the list and shrinks the preview.
+    let (w, h) = popup_size((100, 40), (100, 39));
+    assert_eq!((w, h), (90, 20));
+    // Never taller than the client, never shorter than 12 rows.
+    assert_eq!(popup_size((60, 10), (60, 9)).1, 10);
+    assert_eq!(popup_size((300, 80), (300, 5)).1, 12);
+}
+
+#[test]
+fn suggest_needs_tmux_name() {
+    let mut app = app();
+    assert_eq!(press(&mut app, KeyCode::Char('a')), Action::None);
+    assert_eq!(app.mode, Mode::Normal);
+}
+
+#[test]
+fn suggestion_opens_rename_with_it() {
+    let mut app = app();
+    app.can_suggest = true;
+    assert_eq!(press(&mut app, KeyCode::Char('a')), Action::Suggest("$1".into()));
+    assert_eq!(app.mode, Mode::Naming { id: "$1".into() });
+    // Typing while waiting does nothing, and does not leak into the name.
+    assert_eq!(press(&mut app, KeyCode::Char('q')), Action::None);
+    app.named("$1", Ok("Forager Install".into()));
+    assert_eq!(app.mode, Mode::Rename { text: "Forager Install".into() });
+    assert_eq!(press(&mut app, KeyCode::Enter), Action::Rename("$1".into(), "Forager Install".into()));
+}
+
+#[test]
+fn suggestion_error_shows_in_footer() {
+    let mut app = app();
+    app.can_suggest = true;
+    press(&mut app, KeyCode::Char('a'));
+    app.named("$1", Err("Apple Intelligence is off".into()));
+    assert_eq!(app.mode, Mode::Normal);
+    assert_eq!(app.message, "Apple Intelligence is off");
+}
+
+#[test]
+fn late_suggestion_is_ignored() {
+    let mut app = app();
+    app.can_suggest = true;
+    press(&mut app, KeyCode::Char('a'));
+    press(&mut app, KeyCode::Esc);
+    assert_eq!(app.mode, Mode::Normal);
+    app.named("$1", Ok("Too Late".into()));
+    assert_eq!(app.mode, Mode::Normal);
+    // A new request for another session ignores the old answer too.
+    press(&mut app, KeyCode::Char('j'));
+    press(&mut app, KeyCode::Char('a'));
+    app.named("$1", Ok("Wrong Session".into()));
+    assert_eq!(app.mode, Mode::Naming { id: "$2".into() });
 }
