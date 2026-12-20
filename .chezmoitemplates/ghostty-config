@@ -1,5 +1,5 @@
-# Preserve Ghostty's terminal capabilities and environment over SSH.
-shell-integration-features = ssh-env,ssh-terminfo
+# Forward Ghostty's environment over SSH (TERM falls back to xterm-256color).
+shell-integration-features = ssh-env
 theme = light:Merino Light,dark:Merino Dark
 
 # Ghostty tries repeated font-family entries in order: use JetBrains Mono for
