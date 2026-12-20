@@ -63,3 +63,4 @@ pub fn column_layout(
     });
     Some(format!("{checksum:04x},{body}"))
 }
+
