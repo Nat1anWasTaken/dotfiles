@@ -56,6 +56,19 @@ row drawing. `dot_tmux.conf` repeats the palette's hex values for popup, menu an
 prompt styles, so change them together. A change to `tmux-ui/` needs a new
 release of every program that uses it.
 
+`tmux-name/` is a Swift helper that suggests a session name with Apple's
+on-device model (macOS 26 on Apple silicon, with Apple Intelligence turned on).
+It reads each pane's directory, git repo, command and title, and with
+`--scrollback N` the last N lines of each window; nothing leaves the Mac.
+`tmux-name --facts <session>` prints what the model would read. Build it with
+`swift build -c release`. The Command Line Tools keep Swift Testing outside the
+default search path, so run its tests with:
+
+```sh
+F=/Library/Developer/CommandLineTools/Library/Developer/Frameworks
+swift test -Xswiftc -F$F -Xlinker -F$F -Xlinker -rpath -Xlinker $F
+```
+
 ## Install chezmoi
 
 Use the command for your operating system and package manager:

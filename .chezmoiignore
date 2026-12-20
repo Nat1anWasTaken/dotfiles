@@ -3,6 +3,7 @@ tmux-layout
 tmux-sessions
 tmux-panes
 tmux-ui
+tmux-name
 
 {{ if eq .chezmoi.os "darwin" }}
 .config/ghostty/config
