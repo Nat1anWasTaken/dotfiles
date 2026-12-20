@@ -8,7 +8,7 @@
 # Prebuilt tmux session manager, built by .github/workflows/tmux-sessions.yml.
 [".tmux/bin/tmux-sessions"]
     type = "file"
-    url = "https://github.com/Nat1anWasTaken/dotfiles/releases/download/tmux-sessions-v0.1.1/tmux-sessions-{{ .chezmoi.os }}-{{ .chezmoi.arch }}"
+    url = "https://github.com/Nat1anWasTaken/dotfiles/releases/download/tmux-sessions-v0.1.2/tmux-sessions-{{ .chezmoi.os }}-{{ .chezmoi.arch }}"
     executable = true
 
 # Prebuilt tmux pane overlay, built by .github/workflows/tmux-panes.yml.
