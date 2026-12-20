@@ -41,6 +41,10 @@ fish_add_path $HOME/.antigravity-ide/antigravity-ide/bin
 fish_add_path $HOME/.grok/bin
 fish_add_path $HOME/.local/bin
 
+# --- Nest ---
+# Send SDK calls to the hosted Controller (nest.cerulean.works) instead of 127.0.0.1:50051.
+set -gx NEST_PROFILE hosted
+
 # --- Editor ---
 if type -q nvim
     set -gx EDITOR nvim
