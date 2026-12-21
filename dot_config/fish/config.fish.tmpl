@@ -82,7 +82,14 @@ if status is-interactive
     # Any arguments (e.g. `tmux new`) pass straight through.
     function tmux --wraps tmux
         if test (count $argv) -eq 0; and not set -q TMUX
-            command tmux attach-session 2>/dev/null; or command tmux new-session
+            # Plain attach-session prefers unattached sessions, so it would skip the latest
+            # one while it is open in another terminal. Pick by last activity instead.
+            set -l latest (command tmux list-sessions -F '#{session_activity} #{session_id}' 2>/dev/null | sort -rn | string split -f 2 ' ')[1]
+            if test -n "$latest"
+                command tmux attach-session -t $latest
+            else
+                command tmux new-session
+            end
         else
             command tmux $argv
         end
