@@ -73,7 +73,7 @@
           "reasoning": true,
           "contextWindow": 262144,
           "maxTokens": 65536,
-          "thinkingLevelMap": { "medium": "low" }
+          "thinkingLevelMap": { "minimal": null, "medium": "low" }
         },
         {
           "id": "deepseek-v4.1-flash-low",
@@ -81,7 +81,7 @@
           "reasoning": true,
           "contextWindow": 262144,
           "maxTokens": 65536,
-          "thinkingLevelMap": { "medium": "low" }
+          "thinkingLevelMap": { "off": null, "minimal": null, "low": null, "medium": "low", "high": null }
         },
         {
           "id": "deepseek-v4.1-flash-high",
@@ -89,7 +89,7 @@
           "reasoning": true,
           "contextWindow": 262144,
           "maxTokens": 65536,
-          "thinkingLevelMap": { "medium": "high" }
+          "thinkingLevelMap": { "off": null, "minimal": null, "low": null, "medium": "high", "high": null }
         },
         {
           "id": "deepseek-v4.1-flash-max",
@@ -97,28 +97,31 @@
           "reasoning": true,
           "contextWindow": 262144,
           "maxTokens": 65536,
-          "thinkingLevelMap": { "medium": "xhigh" }
+          "thinkingLevelMap": { "off": null, "minimal": null, "low": null, "medium": "max", "high": null }
         },
         {
           "id": "glm-5.3",
           "name": "GLM-5.3 (low)",
           "reasoning": true,
           "contextWindow": 262144,
-          "maxTokens": 65536
+          "maxTokens": 65536,
+          "thinkingLevelMap": { "off": null, "minimal": null, "low": null, "medium": "low", "high": null }
         },
         {
           "id": "glm-5.3-high",
           "name": "GLM-5.3 (high)",
           "reasoning": true,
           "contextWindow": 262144,
-          "maxTokens": 65536
+          "maxTokens": 65536,
+          "thinkingLevelMap": { "off": null, "minimal": null, "low": null, "medium": "high", "high": null }
         },
         {
           "id": "glm-5.3-max",
           "name": "GLM-5.3 (max)",
           "reasoning": true,
           "contextWindow": 262144,
-          "maxTokens": 65536
+          "maxTokens": 65536,
+          "thinkingLevelMap": { "off": null, "minimal": null, "low": null, "medium": "max", "high": null }
         }
       ]
     }
