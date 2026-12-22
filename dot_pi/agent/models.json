@@ -1,0 +1,122 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "nchc-ai-rap": {
+      "name": "NCHC TAIWAN AI RAP",
+      "baseUrl": "https://portal.genai.nchc.org.tw/api/v1",
+      "api": "openai-completions",
+      "authHeader": true,
+      "models": [
+        {
+          "id": "gpt-oss-120b",
+          "reasoning": true
+        },
+        {
+          "id": "gpt-oss-20b",
+          "reasoning": true
+        },
+        {
+          "id": "NVIDIA-Nemotron-3-Ultra-550B-A55B",
+          "reasoning": true
+        },
+        {
+          "id": "NVIDIA-Nemotron-3-Super-120B-A12B",
+          "reasoning": true
+        },
+        {
+          "id": "Muse-Spark-Open-816B-A42B"
+        },
+        {
+          "id": "Muse-Glimmer-30B"
+        },
+        {
+          "id": "Mistral-Large-3-675B-Instruct-2512"
+        },
+        {
+          "id": "Llama-4-Maverick-17B-128E-Instruct-FP8"
+        },
+        {
+          "id": "Llama-3.3-70B-Instruct"
+        },
+        {
+          "id": "gemma-4-31B-it"
+        },
+        {
+          "id": "gemma-4-26B-A4B-it"
+        },
+        {
+          "id": "gemma-4-E4B-it"
+        },
+        {
+          "id": "Gemma-3-TAIDE-12b-Chat-2602"
+        },
+        {
+          "id": "Inkling-2-Small"
+        },
+        {
+          "id": "Inkling-2-Mini"
+        },
+        {
+          "id": "Inkling-Small"
+        }
+      ]
+    },
+    "roost": {
+      "name": "roost (cerulean.works)",
+      "baseUrl": "https://roost-api.cerulean.works/v1",
+      "api": "openai-completions",
+      "apiKey": "!security find-generic-password -s claude-roost -w",
+      "models": [
+        {
+          "id": "deepseek-v4.1-flash",
+          "name": "DeepSeek-V4.1-Flash",
+          "reasoning": true,
+          "contextWindow": 262144,
+          "maxTokens": 65536
+        },
+        {
+          "id": "deepseek-v4.1-flash-low",
+          "name": "DeepSeek-V4.1-Flash (low)",
+          "reasoning": true,
+          "contextWindow": 262144,
+          "maxTokens": 65536
+        },
+        {
+          "id": "deepseek-v4.1-flash-high",
+          "name": "DeepSeek-V4.1-Flash (high)",
+          "reasoning": true,
+          "contextWindow": 262144,
+          "maxTokens": 65536
+        },
+        {
+          "id": "deepseek-v4.1-flash-max",
+          "name": "DeepSeek-V4.1-Flash (max)",
+          "reasoning": true,
+          "contextWindow": 262144,
+          "maxTokens": 65536
+        },
+        {
+          "id": "glm-5.3",
+          "name": "GLM-5.3 (low)",
+          "reasoning": true,
+          "contextWindow": 262144,
+          "maxTokens": 65536
+        },
+        {
+          "id": "glm-5.3-high",
+          "name": "GLM-5.3 (high)",
+          "reasoning": true,
+          "contextWindow": 262144,
+          "maxTokens": 65536
+        },
+        {
+          "id": "glm-5.3-max",
+          "name": "GLM-5.3 (max)",
+          "reasoning": true,
+          "contextWindow": 262144,
+          "maxTokens": 65536
+        }
+      ]
+    }
+  }
+}

@@ -5,6 +5,22 @@ tmux-panes
 tmux-ui
 tmux-name
 
+# pi agent: secrets (never manage)
+.pi/agent/auth.json
+.pi/agent/mcp-auth.json
+.pi/agent/pi-control-chrome.token
+.pi/agent/pi-openai-codex-fast-model-catalog.json
+
+# pi agent: runtime state, caches, binaries (not config)
+.pi/agent/sessions
+.pi/agent/claude-bridge
+.pi/agent/npm
+.pi/agent/bin
+.pi/agent/models-store.json
+.pi/agent/models.json.bak
+.pi/agent/pi-web-access
+.pi/web-search-cache
+
 {{ if eq .chezmoi.os "darwin" }}
 .config/ghostty/config
 {{ else }}
