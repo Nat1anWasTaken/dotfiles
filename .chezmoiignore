@@ -22,6 +22,23 @@ tmux-name
 .pi/agent/pi-web-access
 .pi/web-search-cache
 
+# opencode: secrets (never manage)
+.config/opencode/service.json
+
+# opencode: dependencies, generated lockfiles/manifests
+.config/opencode/node_modules
+.config/opencode/package.json
+.config/opencode/package-lock.json
+.config/opencode/bun.lock
+.config/opencode/.gitignore
+
+# opencode: integrations installed/updated by herdr and Orca
+.config/opencode/herdr-opencode
+.config/opencode/herdr-tui-session.js
+.config/opencode/plugins/herdr-agent-state.js
+.config/opencode/plugins/orca-opencode-status.js
+.config/opencode/plugins/orca-opencode-status-tui
+
 {{ if eq .chezmoi.os "darwin" }}
 .config/ghostty/config
 {{ else }}

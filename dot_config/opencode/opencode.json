@@ -1,0 +1,29 @@
+{
+    "$schema": "https://opencode.ai/config.json",
+    "permission": "allow",
+    "identities": {
+        "roost": {
+            "type": "command",
+            "name": "Roost (macOS Keychain)",
+            "command": ["/usr/bin/security", "find-generic-password", "-s", "claude-roost", "-w"]
+        }
+    },
+    "providers": {
+        "roost": {
+            "name": "Roost",
+            "package": "@opencode/ai/providers/openai-compatible",
+            "identity": "roost",
+            "settings": { "baseURL": "https://roost-api.cerulean.works/v1" },
+            "models": {
+                "deepseek-v4.1-flash": { "name": "DeepSeek V4.1 Flash", "limit": { "context": 262144, "output": 65536 } },
+                "deepseek-v4.1-flash-low": { "name": "DeepSeek V4.1 Flash (Low)", "limit": { "context": 262144, "output": 65536 } },
+                "deepseek-v4.1-flash-high": { "name": "DeepSeek V4.1 Flash (High)", "limit": { "context": 262144, "output": 65536 } },
+                "deepseek-v4.1-flash-max": { "name": "DeepSeek V4.1 Flash (Max)", "limit": { "context": 262144, "output": 65536 } },
+                "glm-5.3": { "name": "GLM 5.3", "limit": { "context": 262144, "output": 65536 } },
+                "glm-5.3-low": { "name": "GLM 5.3 (Low)", "limit": { "context": 262144, "output": 65536 } },
+                "glm-5.3-high": { "name": "GLM 5.3 (High)", "limit": { "context": 262144, "output": 65536 } },
+                "glm-5.3-max": { "name": "GLM 5.3 (Max)", "limit": { "context": 262144, "output": 65536 } }
+            }
+        }
+    }
+}
