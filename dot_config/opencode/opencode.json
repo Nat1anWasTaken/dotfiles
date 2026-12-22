@@ -1,18 +1,11 @@
 {
     "$schema": "https://opencode.ai/config.json",
     "permission": "allow",
-    "identities": {
-        "roost": {
-            "type": "command",
-            "name": "Roost (macOS Keychain)",
-            "command": ["/usr/bin/security", "find-generic-password", "-s", "claude-roost", "-w"]
-        }
-    },
     "providers": {
         "roost": {
             "name": "Roost",
+            "env": ["ROOST_KEY"],
             "package": "@opencode/ai/providers/openai-compatible",
-            "identity": "roost",
             "settings": { "baseURL": "https://roost-api.cerulean.works/v1" },
             "models": {
                 "deepseek-v4.1-flash": { "name": "DeepSeek V4.1 Flash", "limit": { "context": 262144, "output": 65536 } },
