@@ -66,64 +66,64 @@
       "baseUrl": "https://roost-api.cerulean.works/v1",
       "api": "openai-completions",
       "apiKey": "${ROOST_KEY}",
-      "models": [
-        {
-          "id": "deepseek-v4.1-flash",
+      "modelOverrides": {
+        "deepseek-v4.1-flash": {
           "name": "DeepSeek-V4.1-Flash",
           "reasoning": true,
           "contextWindow": 262144,
           "maxTokens": 65536,
           "thinkingLevelMap": { "minimal": null, "medium": "low" }
         },
-        {
-          "id": "deepseek-v4.1-flash-low",
+        "deepseek-v4.1-flash-low": {
           "name": "DeepSeek-V4.1-Flash (low)",
           "reasoning": true,
           "contextWindow": 262144,
           "maxTokens": 65536,
           "thinkingLevelMap": { "off": null, "minimal": null, "low": null, "medium": "low", "high": null }
         },
-        {
-          "id": "deepseek-v4.1-flash-high",
+        "deepseek-v4.1-flash-high": {
           "name": "DeepSeek-V4.1-Flash (high)",
           "reasoning": true,
           "contextWindow": 262144,
           "maxTokens": 65536,
           "thinkingLevelMap": { "off": null, "minimal": null, "low": null, "medium": "high", "high": null }
         },
-        {
-          "id": "deepseek-v4.1-flash-max",
+        "deepseek-v4.1-flash-max": {
           "name": "DeepSeek-V4.1-Flash (max)",
           "reasoning": true,
           "contextWindow": 262144,
           "maxTokens": 65536,
           "thinkingLevelMap": { "off": null, "minimal": null, "low": null, "medium": "max", "high": null }
         },
-        {
-          "id": "glm-5.3",
-          "name": "GLM-5.3 (low)",
+        "glm-5.4": {
+          "name": "GLM-5.4 (low)",
           "reasoning": true,
           "contextWindow": 262144,
           "maxTokens": 65536,
           "thinkingLevelMap": { "off": null, "minimal": null, "low": null, "medium": "low", "high": null }
         },
-        {
-          "id": "glm-5.3-high",
-          "name": "GLM-5.3 (high)",
+        "glm-5.4-low": {
+          "name": "GLM-5.4 (low)",
+          "reasoning": true,
+          "contextWindow": 262144,
+          "maxTokens": 65536,
+          "thinkingLevelMap": { "off": null, "minimal": null, "low": null, "medium": "low", "high": null }
+        },
+        "glm-5.4-high": {
+          "name": "GLM-5.4 (high)",
           "reasoning": true,
           "contextWindow": 262144,
           "maxTokens": 65536,
           "thinkingLevelMap": { "off": null, "minimal": null, "low": null, "medium": "high", "high": null }
         },
-        {
-          "id": "glm-5.3-max",
-          "name": "GLM-5.3 (max)",
+        "glm-5.4-max": {
+          "name": "GLM-5.4 (max)",
           "reasoning": true,
           "contextWindow": 262144,
           "maxTokens": 65536,
           "thinkingLevelMap": { "off": null, "minimal": null, "low": null, "medium": "max", "high": null }
         }
-      ]
+      }
     }
   }
 }

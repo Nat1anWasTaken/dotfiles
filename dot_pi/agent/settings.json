@@ -1,5 +1,5 @@
 {
-  "defaultModel": "glm-5.3-max",
+  "defaultModel": "glm-5.4-max",
   "defaultProvider": "roost",
   "defaultThinkingLevel": "medium",
   "lastChangelogVersion": "1.11.0",

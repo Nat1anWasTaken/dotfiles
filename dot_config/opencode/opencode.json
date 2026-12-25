@@ -7,15 +7,16 @@
             "env": ["ROOST_KEY"],
             "package": "@opencode/ai/providers/openai-compatible",
             "settings": { "baseURL": "https://roost-api.cerulean.works/v1" },
+            "discovery": { "format": "openai" },
             "models": {
                 "deepseek-v4.1-flash": { "name": "DeepSeek V4.1 Flash", "limit": { "context": 262144, "output": 65536 } },
                 "deepseek-v4.1-flash-low": { "name": "DeepSeek V4.1 Flash (Low)", "limit": { "context": 262144, "output": 65536 } },
                 "deepseek-v4.1-flash-high": { "name": "DeepSeek V4.1 Flash (High)", "limit": { "context": 262144, "output": 65536 } },
                 "deepseek-v4.1-flash-max": { "name": "DeepSeek V4.1 Flash (Max)", "limit": { "context": 262144, "output": 65536 } },
-                "glm-5.3": { "name": "GLM 5.3", "limit": { "context": 262144, "output": 65536 } },
-                "glm-5.3-low": { "name": "GLM 5.3 (Low)", "limit": { "context": 262144, "output": 65536 } },
-                "glm-5.3-high": { "name": "GLM 5.3 (High)", "limit": { "context": 262144, "output": 65536 } },
-                "glm-5.3-max": { "name": "GLM 5.3 (Max)", "limit": { "context": 262144, "output": 65536 } }
+                "glm-5.4": { "name": "GLM 5.4", "limit": { "context": 262144, "output": 65536 } },
+                "glm-5.4-low": { "name": "GLM 5.4 (Low)", "limit": { "context": 262144, "output": 65536 } },
+                "glm-5.4-high": { "name": "GLM 5.4 (High)", "limit": { "context": 262144, "output": 65536 } },
+                "glm-5.4-max": { "name": "GLM 5.4 (Max)", "limit": { "context": 262144, "output": 65536 } }
             }
         }
     }
