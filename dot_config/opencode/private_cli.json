@@ -10,7 +10,7 @@
     "sidebar": "auto",
     "scrollbar": false,
     "thinking": "show",
-    "permissions": "autoaccept"
+    "permissions": "prompt"
   },
   "animations": true,
   "tabs": {
