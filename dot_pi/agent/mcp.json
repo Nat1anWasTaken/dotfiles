@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "notion": {
+      "url": "https://notion-mcp.cerulean.works/mcp",
+      "description": "Search, read, and update the Cerulean workspace in Notion"
+    },
+    "codex-cu": {
+      "command": "/Users/nathan/Developments/codex-cu-mcp/bin/codex-cu-mcp",
+      "exposure": "direct",
+      "description": "Codex computer use on this Mac: run JavaScript with the preloaded cua object to inspect and operate apps and browser tabs in the background"
+    }
+  }
+}
