@@ -24,7 +24,7 @@ function modelConfig(model: RoostModel) {
     id: model.id,
     name: model.id,
     reasoning: true,
-    input: ["text" as const],
+    input: ["text" as const, "image" as const],
     cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
     contextWindow: model.max_model_len ?? 262144,
     maxTokens: 65536,
