@@ -12,6 +12,7 @@ This is a [chezmoi](https://www.chezmoi.io/) repository for managing personal do
 | `dot_config/zed/` | `~/.config/zed/` | Zed (macOS and Linux) |
 | `AppData/Roaming/Zed/` | `%APPDATA%\Zed\` | Zed (Windows) |
 | `dot_tmux.conf` | `~/.tmux.conf` | tmux |
+| `dot_pi/agent/` | `~/.pi/agent/` | pi (computer use on macOS only) |
 
 The `dot_` prefix is chezmoi's naming convention for files and directories that start with a dot.
 
@@ -68,6 +69,23 @@ default search path, so run its tests with:
 F=/Library/Developer/CommandLineTools/Library/Developer/Frameworks
 swift test -Xswiftc -F$F -Xlinker -F$F -Xlinker -rpath -Xlinker $F
 ```
+
+pi uses Codex's computer use on macOS through
+[codex-cu-mcp](https://github.com/bcharleson/codex-cu-mcp).
+`run_onchange_after_zz-codex-cu.sh.tmpl` fetches it at a pinned commit to
+`~/.local/share/codex-cu-mcp` and adds `codex-cu-glide/`: with
+`CODEX_CU_GLIDE=auto` the agent clicks elements by index and the cursor still
+glides to them. To change it, edit the files there, or for the proxy make a new
+`proxy.patch` with `git diff`; the next `chezmoi apply` rebuilds it. A new Mac
+also needs, by hand:
+
+1. The Command Line Tools (`xcode-select --install`).
+2. The ChatGPT app, with Computer Use turned on once in Codex.
+3. Accessibility permission for the terminal that runs pi. Without it clicks
+   work but do not glide.
+
+On Linux and Windows none of this is installed, and pi's `mcp.json` leaves the
+server out. `async-bash.ts` needs Unix process groups, so Windows does not get it.
 
 ## Install chezmoi
 

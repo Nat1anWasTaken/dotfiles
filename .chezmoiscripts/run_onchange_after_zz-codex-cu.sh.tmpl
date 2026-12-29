@@ -1,0 +1,38 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+# Installs codex-cu-mcp (Codex's computer use for pi) at a pinned commit, with the
+# gliding clicks of codex-cu-glide/ added, whenever one of these changes:
+# proxy.patch: {{ include "codex-cu-glide/proxy.patch" | sha256sum }}
+# glide.mjs: {{ include "codex-cu-glide/glide.mjs" | sha256sum }}
+# locate.swift: {{ include "codex-cu-glide/locate.swift" | sha256sum }}
+#
+# zz: it runs last, since a script that fails stops the ones after it. One that failed runs again
+# at the next apply.
+set -eu
+
+commit=adf17c5f5c8a97a0e0808d2a14f4939968561fbc
+source={{ joinPath .chezmoi.sourceDir "codex-cu-glide" | quote }}
+target="$HOME/.local/share/codex-cu-mcp"
+
+# Without the Command Line Tools there is no git and no swiftc, and macOS would open a dialog.
+if ! xcode-select -p >/dev/null 2>&1; then
+    echo "codex-cu: needs the Command Line Tools: run xcode-select --install, then chezmoi apply" >&2
+    exit 1
+fi
+
+mkdir -p "$HOME/.local/share"
+work=$(mktemp -d "$HOME/.local/share/.codex-cu-mcp.XXXXXX")
+trap 'rm -rf "$work"' EXIT
+
+git -C "$work" init -q
+git -C "$work" fetch -q --depth 1 https://github.com/bcharleson/codex-cu-mcp.git "$commit"
+git -C "$work" checkout -q FETCH_HEAD
+git -C "$work" apply "$source/proxy.patch"
+cp "$source/glide.mjs" "$source/locate.swift" "$work/lib/"
+swiftc -O "$work/lib/locate.swift" -o "$work/bin/locate"
+
+# The old one goes only once the new one is whole.
+rm -rf "$target"
+mv "$work" "$target"
+trap - EXIT
+{{ end -}}

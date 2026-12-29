@@ -4,6 +4,7 @@ tmux-sessions
 tmux-panes
 tmux-ui
 tmux-name
+codex-cu-glide
 
 # secrets (never manage)
 .config/roost/key
@@ -43,6 +44,9 @@ tmux-name
 .config/ghostty/config
 {{ else }}
 Library
+
+# Computer use drives Mac apps
+.pi/agent/extensions/computer-use.ts
 {{ end }}
 
 {{ if eq .chezmoi.os "windows" }}
