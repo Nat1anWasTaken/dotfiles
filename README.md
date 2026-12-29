@@ -9,6 +9,7 @@ This is a [chezmoi](https://www.chezmoi.io/) repository for managing personal do
 | `Library/Application Support/com.mitchellh.ghostty/` | `~/Library/Application Support/com.mitchellh.ghostty/` | Ghostty terminal (macOS) |
 | `dot_config/nvim/` | `~/.config/nvim/` | Neovim |
 | `dot_config/herdr/config.toml` | `~/.config/herdr/config.toml` | Herdr (Ctrl+B prefix, tmux-style keys) |
+| `dot_config/hark/profiles/` | `~/.config/hark/profiles/` | Hark profiles (macOS) |
 | `dot_config/zed/` | `~/.config/zed/` | Zed (macOS and Linux) |
 | `AppData/Roaming/Zed/` | `%APPDATA%\Zed\` | Zed (Windows) |
 | `dot_tmux.conf` | `~/.tmux.conf` | tmux |

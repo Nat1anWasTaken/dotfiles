@@ -1,0 +1,7 @@
+{
+  name: "Claude Code",
+  cwd: "~",
+  run: 'claude -- "$PROMPT"',
+  // 在終端機開啟。拿掉這行，輸出就會改在 Hark 裡顯示。
+  openWith: 'osascript -e \'on run a\' -e \'tell application "Ghostty"\' -e \'new window with configuration {command:quoted form of item 1 of a}\' -e \'activate\' -e \'end tell\' -e \'end run\' "$COMMAND"',
+}

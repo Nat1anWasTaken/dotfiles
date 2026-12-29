@@ -1,0 +1,7 @@
+{
+  name: "OpenCode",
+  cwd: "~",
+  run: 'exec opencode acp',
+  // 需要允許的操作會在 Hark 裡問你。
+  protocol: "acp",
+}

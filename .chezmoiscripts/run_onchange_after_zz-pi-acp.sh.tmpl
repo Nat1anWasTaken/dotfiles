@@ -1,0 +1,18 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+# Installs pi-acp, which Hark's Pi profile (~/.config/hark/profiles/pi.json5) runs to talk to pi
+# over ACP. Pinned, since the profile filters out a message by its exact shape.
+#
+# zz: it runs late, since a script that fails stops the ones after it. One that failed runs again
+# at the next apply.
+set -eu
+
+PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
+
+if ! command -v npm >/dev/null 2>&1; then
+    echo "pi-acp: needs npm: install Node.js, then chezmoi apply" >&2
+    exit 1
+fi
+
+npm install -g --ignore-scripts pi-acp@0.0.36
+{{ end -}}

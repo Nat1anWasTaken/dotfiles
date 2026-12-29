@@ -1,0 +1,11 @@
+{
+  name: "Claude Code（直接回覆）",
+  cwd: "~",
+  // 文字逐字顯示，每用一個工具就多一行。
+  run: 'set -o pipefail; \
+claude -p --output-format stream-json --verbose --include-partial-messages -- "$PROMPT" | \
+jq -rj --unbuffered \'.event? // empty | \
+  if .delta.type? == "text_delta" then .delta.text \
+  elif .content_block.type? == "tool_use" then "\\n\\n→ \\(.content_block.name)\\n\\n" \
+  else empty end\'',
+}

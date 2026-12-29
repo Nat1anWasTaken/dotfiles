@@ -1,0 +1,9 @@
+{
+  name: "Pi",
+  cwd: "~",
+  // pi 本身不支援 ACP，由 pi-acp 轉接（npm install -g pi-acp）。
+  // grep 濾掉 pi-acp 開頭列出 skills 和 extensions 的訊息，不然每次回覆都會出現。
+  run: 'set -o pipefail; export PI_SKIP_VERSION_CHECK=1; \
+pi-acp | grep --line-buffered -v \'"agent_message_chunk","content":{"type":"text","text":"pi v[0-9.]*\\\\n---\'',
+  protocol: "acp",
+}

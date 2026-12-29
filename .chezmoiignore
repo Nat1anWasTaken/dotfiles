@@ -47,6 +47,9 @@ Library
 
 # Computer use drives Mac apps
 .pi/agent/extensions/computer-use.ts
+
+# Hark is a Mac app
+.config/hark
 {{ end }}
 
 {{ if eq .chezmoi.os "windows" }}
