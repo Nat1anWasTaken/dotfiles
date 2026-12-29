@@ -1,14 +1,14 @@
 {
-  "defaultModel": "glm-5.4-max",
+  "defaultModel": "deepseek-v4.1-flash-max",
   "defaultProvider": "roost",
   "defaultThinkingLevel": "medium",
-  "lastChangelogVersion": "1.11.0",
+  "lastChangelogVersion": "1.12.0",
   "packages": [
     "npm:pi-web-access",
-    "npm:pi-rtk-optimizer",
     "npm:pi-control-chrome",
     "npm:pi-openai-codex-fast",
-    "npm:pi-claude-bridge"
+    "npm:pi-claude-bridge",
+    "npm:pi-bg-bash"
   ],
   "terminal": {
     "showTerminalProgress": false
@@ -18,12 +18,12 @@
   "deviceId": "7cc62247-f97a-4d71-9afc-89b477823183",
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.49.0",
-    "{\"source\":\"npm:pi-rtk-optimizer\",\"scope\":\"user\"}": "0.9.0",
     "{\"source\":\"npm:pi-control-chrome\",\"scope\":\"user\"}": "0.8.0",
-    "{\"source\":\"npm:pi-openai-codex-fast\",\"scope\":\"user\"}": "0.0.35"
+    "{\"source\":\"npm:pi-openai-codex-fast\",\"scope\":\"user\"}": "0.0.36"
   },
   "modelThinkingLevels": {
     "claude-bridge/claude-opus-5-5": "medium",
     "openai/gpt-6.1-sol": "medium"
-  }
+  },
+  "hideThinkingBlock": false
 }
