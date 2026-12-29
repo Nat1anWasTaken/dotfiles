@@ -1,8 +1,7 @@
-// Defaults every direct shell call to the background so the agent can keep
-// working while commands run. OpenCode's shell tool already supports
-// `background: true`; this hook sets it before execution when the model leaves
-// `background` unset, while respecting an explicit `background: false` opt-out
-// for the narrow cases where the agent must wait for output (see the
+// Forces every direct shell call to the background so the agent can keep
+// working while commands run. OpenCode's shell tool supports
+// `background: true`; this hook sets it before execution regardless of what
+// the model passed, so there is no foreground opt-out (see the
 // "OpenCode shell commands" section in
 // ~/.config/opencode/instructions/shell-background.md).
 //
@@ -23,7 +22,7 @@ export default Plugin.define({
   async setup(ctx) {
     await ctx.tool.hook("execute.before", (event) => {
       if (event.tool !== SHELL_TOOL || event.codemode) return
-      if (!isRecord(event.input) || typeof event.input.background === "boolean") return
+      if (!isRecord(event.input)) return
       event.input = { ...event.input, background: true }
     })
   },
