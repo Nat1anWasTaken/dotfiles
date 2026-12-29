@@ -19,5 +19,8 @@
                 "glm-5.4-max": { "name": "GLM 5.4 (Max)", "limit": { "context": 262144, "output": 65536 } }
             }
         }
-    }
+    },
+    "instructions": [
+        "~/.config/opencode/instructions/shell-background.md"
+    ]
 }

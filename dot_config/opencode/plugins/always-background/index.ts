@@ -3,7 +3,8 @@
 // `background: true`; this hook sets it before execution when the model leaves
 // `background` unset, while respecting an explicit `background: false` opt-out
 // for the narrow cases where the agent must wait for output (see the
-// "OpenCode shell commands" section in ~/.claude/CLAUDE.md).
+// "OpenCode shell commands" section in
+// ~/.config/opencode/instructions/shell-background.md).
 //
 // Code Mode calls are left alone: their shell input has no `background`
 // parameter, and Code Mode already moves long-running scripts to the
