@@ -3,3 +3,6 @@
 .tmux/layout-cycle.py
 .tmux/layout_common.py
 .tmux/__pycache__
+
+# Replaced by async-bash.ts, which it would send every command to the background of.
+.pi/agent/extensions/always-background.ts

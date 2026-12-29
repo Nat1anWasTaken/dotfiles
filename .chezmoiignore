@@ -47,6 +47,10 @@ Library
 
 {{ if eq .chezmoi.os "windows" }}
 .config/zed
+
+# Needs Unix process groups
+.pi/agent/extensions/async-bash.ts
+.pi/agent/async-bash.json
 {{ else }}
 AppData
 {{ end }}

@@ -1,0 +1,17 @@
+{
+  "windowSeconds": 1.5,
+  "timeoutSeconds": 1800,
+  "nestedTimeoutSeconds": 300,
+  "quietCheckSeconds": 120,
+  "longCheckSeconds": 600,
+  "maxCheckSeconds": 1800,
+  "readySeconds": 30,
+  "killGraceSeconds": 2,
+  "maxOutputMB": 100,
+  "slowCommands": [
+    "\\b(npm|pnpm|yarn|bun) (install|ci|i|add)\\b",
+    "\\b(cargo|swift|go|gradle|\\./gradlew|mvn|docker|xcodebuild|make) (build|package|archive)\\b",
+    "\\b(brew|pip|pip3|uv pip|uv) (install|upgrade|sync)\\b",
+    "\\bgh (run|pr checks) .*(watch|--watch)\\b"
+  ]
+}

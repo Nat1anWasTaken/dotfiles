@@ -7,8 +7,7 @@
     "npm:pi-web-access",
     "npm:pi-control-chrome",
     "npm:pi-openai-codex-fast",
-    "npm:pi-claude-bridge",
-    "npm:pi-bg-bash"
+    "npm:pi-claude-bridge"
   ],
   "terminal": {
     "showTerminalProgress": false
