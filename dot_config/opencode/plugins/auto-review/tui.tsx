@@ -1,14 +1,17 @@
-// TUI part of the auto-review plugin: adds /permissions to switch the current
-// session's permission mode, plus a small footer indicator showing the mode.
+// TUI part of the auto-review plugin: toggles Auto mode on or off for the
+// current session with <leader>p or the "Toggle auto mode" palette command,
+// and shows a small [auto] badge in the prompt footer while it is on.
 //
-// Modes are stored as session-scoped permission rules, so they persist with the
-// session, are inherited by child sessions, and work with OpenCode's normal
-// rule evaluation. The "auto" mode sets a custom "auto_review" rule that the
-// server part (index.ts) looks for.
+// Turning Auto on sets session-scoped permission rules:
+//   - an "auto_review" marker rule the server part (index.ts) looks for
+//   - a catch-all "ask" rule, so OpenCode's native permission mode is manual
+//     and the server hook handles every accept/deny decision. If the plugin is
+//     unavailable, actions fall back to normal permission prompts.
+// Child sessions inherit the rules and follow the parent's current state.
+// Turning Auto off clears the session rules: the plugin then does nothing and
+// native OpenCode permissions apply.
 
 import { Plugin } from "@opencode/plugin/tui"
-
-type Mode = "auto" | "ask" | "readonly" | "allow"
 
 type Rule = {
   action: string
@@ -18,51 +21,13 @@ type Rule = {
 
 const AUTO_MARKER = "auto_review"
 
-const MODES: Array<{ value: Mode; title: string; description: string }> = [
-  { value: "auto", title: "Auto", description: "Routine actions run; a safety reviewer asks before risky ones" },
-  { value: "ask", title: "Ask first", description: "Ask before shell, edits, web fetches, and MCP tools" },
-  { value: "readonly", title: "Read-only", description: "Allow reads and web search; block writes and shell" },
-  { value: "allow", title: "Allow all", description: "Run everything without asking (OpenCode default)" },
+const AUTO_RULES: Rule[] = [
+  { action: AUTO_MARKER, resource: "*", effect: "allow" },
+  { action: "*", resource: "*", effect: "ask" },
 ]
 
-const SAFE_RULES: Rule[] = [
-  { action: "read", resource: "*", effect: "allow" },
-  { action: "glob", resource: "*", effect: "allow" },
-  { action: "grep", resource: "*", effect: "allow" },
-  { action: "websearch", resource: "*", effect: "allow" },
-  { action: "question", resource: "*", effect: "allow" },
-  { action: "skill", resource: "*", effect: "allow" },
-  { action: "subagent", resource: "*", effect: "allow" },
-  { action: "execute", resource: "*", effect: "allow" },
-]
-
-const RULES: Record<Mode, Rule[]> = {
-  auto: [{ action: AUTO_MARKER, resource: "*", effect: "allow" }],
-  allow: [{ action: "*", resource: "*", effect: "allow" }],
-  ask: [
-    { action: "*", resource: "*", effect: "ask" },
-    ...SAFE_RULES,
-    { action: "read", resource: "*.env", effect: "ask" },
-    { action: "read", resource: "*.env.*", effect: "ask" },
-    { action: "read", resource: "*.env.example", effect: "allow" },
-  ],
-  readonly: [
-    { action: "*", resource: "*", effect: "deny" },
-    ...SAFE_RULES,
-    { action: "read", resource: "*.env", effect: "deny" },
-    { action: "read", resource: "*.env.*", effect: "deny" },
-    { action: "read", resource: "*.env.example", effect: "allow" },
-  ],
-}
-
-function detectMode(permissions: readonly Rule[] | undefined): Mode | undefined {
-  const rules = permissions ?? []
-  if (rules.some((rule) => rule?.action === AUTO_MARKER && rule?.effect === "allow")) return "auto"
-  for (const mode of ["ask", "readonly", "allow"] as const) {
-    if (rules.length === RULES[mode].length && JSON.stringify(rules) === JSON.stringify(RULES[mode])) return mode
-  }
-  if (rules.length === 0) return "allow"
-  return undefined
+function isAuto(permissions: readonly Rule[] | undefined) {
+  return (permissions ?? []).some((rule) => rule?.action === AUTO_MARKER && rule?.effect === "allow")
 }
 
 function currentSessionID(context: any): string | undefined {
@@ -72,28 +37,20 @@ function currentSessionID(context: any): string | undefined {
   return active?.sessionID
 }
 
-async function chooseMode(context: any, remember: (sessionID: string, mode: Mode) => void) {
+async function toggleAuto(context: any, remember: (sessionID: string, on: boolean) => void) {
   const sessionID = currentSessionID(context)
   if (!sessionID) {
-    context.ui.toast.show({ message: "Open a session first to choose its permission mode.", variant: "warning" })
+    context.ui.toast.show({ message: "Open a session first to toggle auto mode.", variant: "warning" })
     return
   }
   const session = context.data.session.get(sessionID)
-  const current = detectMode(session?.permissions)
-  const chosen = await context.ui.dialog.select<Mode>({
-    title: "Permission mode",
-    placeholder: "Select a permission mode for this session",
-    current,
-    options: MODES.map((mode) => ({ title: mode.title, value: mode.value, description: mode.description })),
-  })
-  if (!chosen) return
+  const active = isAuto(session?.permissions)
   try {
-    await context.client.session.update({ sessionID, permissions: RULES[chosen] })
-    remember(sessionID, chosen)
+    await context.client.session.update({ sessionID, permissions: active ? [] : AUTO_RULES })
+    remember(sessionID, !active)
     context.data.session.invalidate(sessionID)
     await context.data.session.sync(sessionID).catch(() => {})
-    const mode = MODES.find((item) => item.value === chosen)
-    context.ui.toast.show({ message: `Permission mode: ${mode?.title ?? chosen}`, variant: "success" })
+    context.ui.toast.show({ message: active ? "Auto mode: off" : "Auto mode: on", variant: "success" })
   } catch (error) {
     context.ui.toast.show({
       message: `Could not update permissions: ${error instanceof Error ? error.message : String(error)}`,
@@ -105,24 +62,29 @@ async function chooseMode(context: any, remember: (sessionID: string, mode: Mode
 export default Plugin.define({
   id: "auto-review.tui",
   setup(context) {
-    const [modes, setModes] = context.storage.memory("modes", { initial: {} as Record<string, Mode> })
-    const remember = (sessionID: string, mode: Mode) => {
-      setModes((draft) => {
-        draft[sessionID] = mode
+    const [overrides, setOverrides] = context.storage.memory("auto", { initial: {} as Record<string, boolean> })
+    const remember = (sessionID: string, on: boolean) => {
+      setOverrides((draft) => {
+        draft[sessionID] = on
       })
+    }
+    const active = (sessionID: string) => {
+      const override = overrides[sessionID]
+      if (override !== undefined) return override
+      return isAuto(context.data.session.get(sessionID)?.permissions)
     }
 
     context.keymap.layer(() => ({
       mode: "global",
       commands: [
         {
-          id: "auto-review.permissions",
-          title: "Permissions",
-          description: "Switch the permission mode for this session",
+          id: "auto-review.toggle",
+          title: "Toggle auto mode",
+          description: "Let the safety reviewer accept or deny actions for this session",
           group: "Permissions",
           palette: true,
-          slash: { name: "permissions", aliases: ["permission"] },
-          run: () => chooseMode(context, remember),
+          bind: "<leader>p",
+          run: () => toggleAuto(context, remember),
         },
       ],
     }))
@@ -130,11 +92,8 @@ export default Plugin.define({
     context.ui.slot({
       append: "prompt.footer.status",
       render: ({ sessionID }) => {
-        if (!sessionID) return <text> </text>
-        const fromSession = detectMode(context.data.session.get(sessionID)?.permissions)
-        const mode = modes[sessionID] ?? fromSession
-        const label = mode ?? "custom"
-        return <text fg={context.theme.text.muted}>[{label}]</text>
+        if (!sessionID || !active(sessionID)) return <text> </text>
+        return <text fg={context.theme.text.muted}>[auto]</text>
       },
     })
   },

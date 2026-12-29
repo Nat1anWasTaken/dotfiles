@@ -1,9 +1,7 @@
 // Forces every direct shell call to the background so the agent can keep
 // working while commands run. OpenCode's shell tool supports
 // `background: true`; this hook sets it before execution regardless of what
-// the model passed, so there is no foreground opt-out (see the
-// "OpenCode shell commands" section in
-// ~/.config/opencode/instructions/shell-background.md).
+// the model passed, so there is no foreground opt-out.
 //
 // Code Mode calls are left alone: their shell input has no `background`
 // parameter, and Code Mode already moves long-running scripts to the
