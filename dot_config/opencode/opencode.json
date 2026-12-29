@@ -6,6 +6,10 @@
             "notion": {
                 "type": "remote",
                 "url": "https://notion-mcp.cerulean.works/mcp"
+            },
+            "codex-cu": {
+                "type": "local",
+                "command": ["/Users/nathan/Developments/codex-cu-mcp/bin/codex-cu-mcp"]
             }
         }
     },
