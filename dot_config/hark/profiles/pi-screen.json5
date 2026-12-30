@@ -4,5 +4,5 @@
   // 透過 pi-acp 執行，送出時附上螢幕截圖和情境說明，固定用繁體中文回覆。
   // Hark 需要「螢幕與系統錄音」權限，沒有的話只會送出文字。
   run: 'exec node ~/.config/hark/scripts/pi-screen.mjs',
-  protocol: "acp",
+  protocol: "acp", sessionTimeout: 60,
 }
