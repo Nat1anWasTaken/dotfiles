@@ -1,5 +1,6 @@
 // 夾在 Hark 和 pi-acp 之間：送出 prompt 時附上螢幕截圖，並說明目前的情境。
 // 指令（例如 /compact）要原樣送達才有效，所以不附上這些。
+// 回傳時替 mac 工具補上標題，看得出它在做什麼。
 // 其他 ACP 訊息原樣轉送。
 import { execFile, spawn } from 'node:child_process'
 import { mkdtemp, readFile, rm } from 'node:fs/promises'
@@ -75,12 +76,35 @@ agent.on('error', e => {
 agent.stdin.on('error', () => {})
 agent.on('close', code => { process.exitCode = code ?? 1; process.stdin.destroy() })
 
+// pi-acp 給的標題只有工具名稱「mac」，改成「mac – Safari: go "github.com" · click "Save"」。
+const macCalls = new Set()
+const quote = text => JSON.stringify(text.length > 40 ? `${text.slice(0, 40)}…` : text)
+function describe({ app, steps, find }) {
+  const done = (Array.isArray(steps) ? steps : []).filter(s => s?.do).map(s =>
+    [s.do, s.on && quote(String(s.on)), s.text && quote(String(s.text))].filter(Boolean).join(' '))
+  if (find) done.push(`find ${quote(String(find))}`)
+  return `mac – ${app}: ${done.join(' · ') || 'read'}`
+}
+function retitle(line) {
+  if (!line.includes('"tool_call')) return line
+  try {
+    const message = JSON.parse(line)
+    const update = message.params.update
+    if (update.sessionUpdate === 'tool_call' && update.title === 'mac') macCalls.add(update.toolCallId)
+    if (!macCalls.has(update.toolCallId) || !update.rawInput?.app) return line
+    update.title = describe(update.rawInput)
+    return JSON.stringify(message)
+  } catch {
+    return line
+  }
+}
+
 // pi-acp 開頭會列出 skills 和 extensions，不濾掉的話每次回覆都會出現。
 createInterface({ input: agent.stdout, crlfDelay: Infinity }).on('line', line => {
   if (line.includes('"available_commands_update"')) {
     try { commands.resolve(JSON.parse(line).params.update.availableCommands.map(c => c.name)) } catch {}
   }
-  if (!/"agent_message_chunk","content":\{"type":"text","text":"pi v[0-9.]*\\n---/.test(line)) process.stdout.write(line + '\n')
+  if (!/"agent_message_chunk","content":\{"type":"text","text":"pi v[0-9.]*\\n---/.test(line)) process.stdout.write(retitle(line) + '\n')
 })
 
 // 逐行依序處理，等截圖時後面的訊息（例如取消）不會搶先。
