@@ -4,7 +4,6 @@ tmux-sessions
 tmux-panes
 tmux-ui
 tmux-name
-codex-cu-glide
 
 # secrets (never manage)
 .config/roost/key
@@ -45,8 +44,6 @@ codex-cu-glide
 {{ else }}
 Library
 
-# Computer use drives Mac apps
-.pi/agent/extensions/computer-use.ts
 
 # Hark is a Mac app
 .config/hark
