@@ -19,11 +19,14 @@
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.49.0",
     "{\"source\":\"npm:pi-control-chrome\",\"scope\":\"user\"}": "0.8.0",
-    "{\"source\":\"npm:pi-openai-codex-fast\",\"scope\":\"user\"}": "0.0.36"
+    "{\"source\":\"npm:pi-openai-codex-fast\",\"scope\":\"user\"}": "0.0.36",
+    "{\"source\":\"npm:pi-bg-bash\",\"scope\":\"user\"}": "0.9.1",
+    "{\"source\":\"npm:pi-fast-cu\",\"scope\":\"user\"}": "0.1.1"
   },
   "modelThinkingLevels": {
     "claude-bridge/claude-opus-5-5": "medium",
     "openai/gpt-6.1-sol": "medium"
   },
-  "hideThinkingBlock": false
+  "hideThinkingBlock": true,
+  "autocompleteMaxVisible": 5
 }
